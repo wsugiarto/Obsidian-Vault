@@ -1734,7 +1734,37 @@ def dalg(graph, start):
 -  [Coin Change II](https://leetcode.com/problems/coin-change-ii/)
 	- This is dfs, use or skip knapsack question
 		- usually asking for number of ways to do something
-	
+		```python
+		def change(self, amount: int, coins: list[int]) -> int:
+		        memo = {}
+		        def dfs(i, amount):
+		            if amount == 0:
+		                return 1
+		            if amount < 0 or i >= len(coins):
+		                return 0
+		            if (i, amount) not in memo:
+		                memo[(i, amount)] = dfs(i, amount - coins[i]) + dfs(i+1, amount)
+		            return memo[(i, amount)]
+		
+		        return dfs(0, amount)
+		```
+- [Target Sum](https://leetcode.com/problems/target-sum/)
+	- this is very similar to coin change II, just different base case
+		-  Just remember the base case depends on the question not the template, decide when a case has successfully / unsuccessfully reached the end. 
+		```python
+		def findTargetSumWays(self, nums: list[int], target: int) -> int:
+		        memo = {}
+		        def dfs(i, target): 
+		            if target == 0 and i == len(nums):
+		                return 1
+		            if i >= len(nums):
+		                return 0
+		            if (i, target) not in memo:
+		                memo[(i, target)] = dfs(i+1, target - nums[i]) + dfs(i+1, target +nums[i])
+		            return memo[(i, target)]
+		
+		        return dfs(0, target)
+		```
 # Sorting Problems
 - Some problems require unique sorting that will run in O(n) time instead of the nlogn time for quick, heap or merge sorts
 - Bucket Sort
