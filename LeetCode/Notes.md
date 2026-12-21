@@ -1702,6 +1702,12 @@ def dalg(graph, start):
 			        return dp[0][len(s)-1]
 			```
 # 2D DP 
+- Consider using this when asked, count the number of ways, and getting the minimum/max
+	- states to use in dictionary: 
+		- (row, col) for grids
+		- (i,j) for two strings
+		- (index, amount left) for knapsack
+	- Strategy: define the state (dictionary) , know the choices, set the base cases , if not in dictionary then dfs, return the memo[`index`]
 - [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
 	- Remember that the DP "array" can be a dictionary too / have indexes with more than one value
 	- Using recursion (DFS) is helpful in decision problems. 
@@ -1725,6 +1731,9 @@ def dalg(graph, start):
 		            return dp[(i, buying)]
 		        return dfs(0, 1)
 		```
+-  [Coin Change II](https://leetcode.com/problems/coin-change-ii/)
+	- This is dfs, use or skip knapsack question
+		- usually asking for number of ways to do something
 	
 # Sorting Problems
 - Some problems require unique sorting that will run in O(n) time instead of the nlogn time for quick, heap or merge sorts
