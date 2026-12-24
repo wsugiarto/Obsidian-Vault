@@ -1708,6 +1708,7 @@ def dalg(graph, start):
 		- (i,j) for two strings
 		- (index, amount left) for knapsack
 	- Strategy: define the state (dictionary) , know the choices, set the base cases , if not in dictionary then dfs, return the memo[`index`]
+		- Dont carry values in the dfs() function call, usually only ever need index and something like target, but usually never partial strings
 - [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
 	- Remember that the DP "array" can be a dictionary too / have indexes with more than one value
 	- Using recursion (DFS) is helpful in decision problems. 
@@ -1764,6 +1765,25 @@ def dalg(graph, start):
 		            return memo[(i, target)]
 		
 		        return dfs(0, target)
+		```
+-  [Interleaving String](https://leetcode.com/problems/interleaving-string/)
+	- same dfs approach but using (i,j) to track states
+		- at (i,j) check if its possible from those indexes, true base case at i == len(s1) and j == len(s2)
+		```python
+		def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
+		        if (len(s1) + len(s2)) != len(s3):
+		            return False
+		        memo = {}
+		        def dfs(i, j):
+		            if i == len(s1) and j == len(s2):
+		                return True
+		            if (i,j ) not in memo:
+		                memo[(i,j)] = 
+		                ((j < len(s2) and s2[j]==s3[i+j] and dfs(i, j+1)) 
+		                or 
+		                (i < len(s1) and s1[i] == s3[i+j] and dfs(i+1, j)))
+		            return memo[(i,j)]
+		        return dfs(0,0)
 		```
 # Sorting Problems
 - Some problems require unique sorting that will run in O(n) time instead of the nlogn time for quick, heap or merge sorts
