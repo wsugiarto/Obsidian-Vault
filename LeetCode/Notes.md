@@ -1785,6 +1785,34 @@ def dalg(graph, start):
 		            return memo[(i,j)]
 		        return dfs(0,0)
 		```
+-  [Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/)
+	- when exploring matrices need to make sure u cant go back to visited cells
+		- either u have a global visited set, or there is a condition like can only go to cells of increasing value/ can only move in some direction
+		- this question doesn't need visited set because of the increasing condition
+	```python
+	    def longestIncreasingPath(self, matrix: list[list[int]]) -> int:
+	        memo = {}
+	        rows = len(matrix)
+	        cols = len(matrix[0])
+	
+	        def dfs(r,c ):
+	            if (r,c) in memo:
+	                return memo[(r,c)]
+	            dirs = [(1,0),(0,1),(-1,0),(0,-1)]
+	            longest = 1
+	            for dr, dc in dirs:
+	                nr, nc = r +dr, c + dc
+	                if 0 <= nr < rows and 0 <= nc < cols and matrix[nr][nc] > matrix[r][c]:
+	                    longest = max(longest, 1 + dfs(nr,nc))
+	            memo[(r,c)] = longest
+	            return memo[(r,c)]
+	        best =1 
+	        for r in range(rows):
+	            for c in range(cols):
+	                best = max(best, dfs(r,c))
+	        return best                
+	```
+
 # Sorting Problems
 - Some problems require unique sorting that will run in O(n) time instead of the nlogn time for quick, heap or merge sorts
 - Bucket Sort
