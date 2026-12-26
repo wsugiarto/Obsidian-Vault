@@ -1812,7 +1812,28 @@ def dalg(graph, start):
 	                best = max(best, dfs(r,c))
 	        return best                
 	```
-
+- [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/)
+	- (i,j), i checks if s[i] can be used to fulfill the letter t[j]. 
+		- You can always skip s[i] since there can be duplicate letters anyway
+		- if you reach the end of j, then you used/fulfilled all its letters, so that's 1 way
+		- if you reach end of i first, then you don't have enough letters so it fails
+	```python
+	    def numDistinct(self, s: str, t: str) -> int:
+	        memo = {}
+	        def dfs(i,j):
+	            if j == len(t):
+	                return 1
+	            if i == len(s):
+	                return 0
+	            
+	            if (i,j ) not in memo:
+	                ways = dfs(i+1,j)
+	                if (s[i] == t[j]):
+	                    ways += dfs(i+1, j+1)
+	                memo[(i,j)] = ways
+	            return memo[(i,j)]
+	        return dfs(0,0)
+	```
 # Sorting Problems
 - Some problems require unique sorting that will run in O(n) time instead of the nlogn time for quick, heap or merge sorts
 - Bucket Sort
